@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Listings | ASTU Marketplace</title>
+    <link rel="stylesheet" th:href="@{/css/seller.css}">
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" th:href="@{/}">
+        <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+        </span>
+        <span>ASTU Marketplace</span>
+    </a>
+    <div class="menu-wrapper" id="navMenu">
+        <button type="button"
+                class="menu-trigger"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-haspopup="menu"
+                aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="12" cy="5" r="2"></circle>
+                <circle cx="12" cy="12" r="2"></circle>
+                <circle cx="12" cy="19" r="2"></circle>
+            </svg>
+        </button>
+        <nav class="dropdown-menu" id="dropdownMenu" role="menu" aria-label="Marketplace navigation">
+            <a class="dropdown-item" role="menuitem" th:href="@{/}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <span>Browse</span>
+            </a>
+            <a class="dropdown-item active" role="menuitem" th:href="@{/seller/products}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                <span>My Listings</span>
+            </a>
+            <a class="dropdown-item is-primary" role="menuitem" th:href="@{/seller/products/new}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Post Product</span>
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <div class="eyebrow">Seller Dashboard</div>
+            <h1>My Listings</h1>
+            <p class="subtitle">
+                Manage your items for sale, <strong th:text="${seller.fullName}">Student</strong>.
+            </p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/seller/products/new}">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Post New Product
+        </a>
+    </div>
+
+    <div class="alert alert-success" th:if="${successMessage}" role="status">
+        <div class="alert-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span th:text="${successMessage}">Success</span>
+        </div>
+        <button type="button" class="alert-close" onclick="this.parentElement.remove()" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <div class="alert alert-error" th:if="${errorMessage}" role="alert">
+        <div class="alert-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span th:text="${errorMessage}">Error</span>
+        </div>
+        <button type="button" class="alert-close" onclick="this.parentElement.remove()" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <section class="stats-grid" aria-label="Listing summary">
+        <div class="stat-card stat-total">
+            <div class="stat-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+            </div>
+            <div>
+                <div class="stat-label">Total Listings</div>
+                <div class="stat-value" th:text="${totalCount}">0</div>
+            </div>
+        </div>
+
+        <div class="stat-card stat-active">
+            <div class="stat-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                    <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                </svg>
+            </div>
+            <div>
+                <div class="stat-label">Available</div>
+                <div class="stat-value" th:text="${activeCount}">0</div>
+            </div>
+        </div>
+
+        <div class="stat-card stat-sold">
+            <div class="stat-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+            </div>
+            <div>
+                <div class="stat-label">Sold</div>
+                <div class="stat-value" th:text="${soldCount}">0</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="empty-state" th:if="${#lists.isEmpty(products)}">
+        <div class="empty-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+        </div>
+        <h2>No products posted yet</h2>
+        <p>Start selling textbooks, electronics, clothes, or stationery to fellow ASTU students in under a minute.</p>
+        <a class="btn btn-primary" th:href="@{/seller/products/new}">Post Your First Product</a>
+    </section>
+
+    <div th:unless="${#lists.isEmpty(products)}">
+        <div class="section-header">
+            <h2 class="section-title">Your Products</h2>
+            <span class="section-count" th:text="${totalCount} + (${totalCount == 1} ? ' item' : ' items')">0 items</span>
+        </div>
+
+        <section class="product-grid">
+            <article class="product-card"
+                     th:each="product : ${products}"
+                     th:classappend="${product.sold} ? ' is-sold' : ''">
+
+                <div class="product-image-wrap">
+                    <img th:if="${product.imagePath != null}"
+                         th:src="@{${product.imagePath}}"
+                         th:alt="${product.title}">
+                    <div class="image-placeholder" th:if="${product.imagePath == null}">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                        <span>No Photo</span>
+                    </div>
+
+                    <span class="badge"
+                          th:classappend="${product.sold} ? 'badge-sold' : 'badge-available'"
+                          th:text="${product.sold} ? 'Sold' : 'Available'">Available</span>
+                </div>
+
+                <div class="product-body">
+                    <div class="product-top-row">
+                        <span class="product-category" th:text="${product.category.name}">Category</span>
+                        <span class="product-meta"
+                              th:if="${product.createdAt != null}"
+                              th:text="${product.createdAt.toLocalDate()}">2026-12-26</span>
+                    </div>
+
+                    <h3 class="product-title" th:text="${product.title}">Product Title</h3>
+
+                    <div class="product-price">
+                        <span th:text="${#numbers.formatDecimal(product.price, 1, 'COMMA', 2, 'POINT')}">0.00</span>
+                        <span class="currency">ETB</span>
+                    </div>
+
+                    <p class="product-desc"
+                       th:if="${product.description != null}"
+                       th:text="${product.description}">Description</p>
+                </div>
+
+                <div class="product-actions">
+                    <a class="btn btn-secondary btn-sm btn-edit"
+                       th:href="@{/seller/products/{id}/edit(id=${product.id})}">Edit</a>
+
+                    <form class="inline-form"
+                          method="post"
+                          th:action="@{/seller/products/{id}/toggle-sold(id=${product.id})}">
+                        <button type="submit"
+                                class="btn btn-sm"
+                                th:classappend="${product.sold} ? 'btn-success-outline' : 'btn-warning'"
+                                th:text="${product.sold} ? 'Mark Available' : 'Mark Sold'">Mark Sold</button>
+                    </form>
+
+                    <form class="inline-form"
+                          method="post"
+                          th:action="@{/seller/products/{id}/delete(id=${product.id})}"
+                          onsubmit="return confirm('Delete this listing? This cannot be undone.');">
+                        <button type="submit" class="btn btn-danger btn-sm" title="Delete listing">Delete</button>
+                    </form>
+                </div>
+            </article>
+        </section>
+    </div>
+</main>
+
+<footer class="page-footer">ASTU University Student Marketplace</footer>
+
+<script>
+    (function () {
+        const wrapper = document.getElementById('navMenu');
+        const toggle = document.getElementById('menuToggle');
+        const menu = document.getElementById('dropdownMenu');
+        if (!wrapper || !toggle || !menu) return;
+
+        function closeMenu() {
+            menu.classList.remove('is-open');
+            toggle.setAttribute('aria-expanded', 'false');
+        }
+
+        toggle.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const isOpen = menu.classList.toggle('is-open');
+            toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!wrapper.contains(e.target)) closeMenu();
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeMenu();
+        });
+    })();
+</script>
+
+</body>
+</html>
