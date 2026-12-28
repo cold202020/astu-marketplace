@@ -1,5 +1,4 @@
 package com.marketplace.astu_marketplace.controller;
-
 import com.marketplace.astu_marketplace.dto.ProductForm;
 import com.marketplace.astu_marketplace.model.Product;
 import com.marketplace.astu_marketplace.model.User;
@@ -40,7 +39,7 @@ public class SellerController {
         User seller = sellerService.getCurrentSeller(principal.getName());
         List<Product> products = sellerService.getSellerProducts(seller);
 
-        long soldCount = products.stream().filter(Product::isSold).count();
+        long soldCount = products.stream().filter(product -> product.isSold()).count();
         long activeCount = products.size() - soldCount;
 
         model.addAttribute("seller", seller);
