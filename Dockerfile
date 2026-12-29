@@ -16,3 +16,5 @@ ENV UPLOAD_DIR=/app/uploads
 
 EXPOSE 8080
 CMD sh -c 'sed -i "s/port=\"8080\"/port=\"${PORT:-8080}\"/g" /usr/local/tomcat/conf/server.xml && exec catalina.sh run'
+RUN sed -i 's/1catalina.org.apache.juli.AsyncFileHandler, 2localhost.org.apache.juli.AsyncFileHandler, 3manager.org.apache.juli.AsyncFileHandler, 4host-manager.org.apache.juli.AsyncFileHandler, java.util.logging.ConsoleHandler/java.util.logging.ConsoleHandler/g' /usr/local/tomcat/conf/logging.properties \
+    && sed -i 's/org.apache.catalina.core.ContainerBase.\[Catalina\].\[localhost\].handlers = 2localhost.org.apache.juli.AsyncFileHandler/org.apache.catalina.core.ContainerBase.[Catalina].[localhost].handlers = java.util.logging.ConsoleHandler/g' /usr/local/tomcat/conf/logging.properties
