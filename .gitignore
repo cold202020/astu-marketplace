@@ -34,3 +34,8 @@ build/
 
 ### Uploaded product images ###
 uploads/
+
+### Local AI tooling ###
+.claude/
+CLAUDE.md
+.github/
