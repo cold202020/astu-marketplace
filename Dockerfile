@@ -1,12 +1,12 @@
 # Stage 1: Build standard WAR with Maven
-FROM maven:3.9-eclipse-temurin-17 AS build
+FROM maven:3.9-eclipse-temurin-25 AS build
 WORKDIR /app
 COPY pom.xml .
 COPY src ./src
 RUN mvn -B -DskipTests clean package
 
 # Stage 2: Run on official Apache Tomcat 11 (Jakarta Servlet 6.0+)
-FROM tomcat:11.0-jdk17
+FROM tomcat:11.0-jdk25
 RUN rm -rf /usr/local/tomcat/webapps/*
 COPY --from=build /app/target/astu-marketplace.war /usr/local/tomcat/webapps/ROOT.war
 
