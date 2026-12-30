@@ -69,13 +69,13 @@ public class ProductServlet extends HttpServlet {
         out.println("<main class=\"container\">");
         out.println(LayoutView.flashAlerts(req));
 
-        // Clean polished dark sapphire hero banner + pulsing live badge (centered, balanced, no dots)
+        // Product-focused marketplace hero
         out.println("<section class=\"hero\">");
         out.println("<div class=\"hero-inner\">");
         out.println("<span class=\"hero-eyebrow\"><span class=\"live-dot\" aria-hidden=\"true\"></span>"
                 + availableCount + (availableCount == 1 ? " item live on campus" : " items live on campus") + "</span>");
-        out.println("<h1>Buy and sell with students across ASTU</h1>");
-        out.println("<p>Find textbooks, electronics, clothes, stationery, and dorm essentials posted by fellow students.</p>");
+        out.println("<h1>Buy &amp; Sell at ASTU</h1>");
+        out.println("<p>Buy and sell books, electronics, clothes, and essentials with students across ASTU.</p>");
 
         out.println("<form class=\"search-bar\" method=\"get\" action=\"" + ctx + "/products\">");
         out.println("<div class=\"search-input-wrap\">"

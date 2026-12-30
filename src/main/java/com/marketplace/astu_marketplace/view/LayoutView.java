@@ -52,6 +52,13 @@ public final class LayoutView {
                 .append("<path d=\"M16 10a4 4 0 0 1-8 0\"></path></svg></span>")
                 .append("<span>ASTU Marketplace</span></a>");
 
+        sb.append("<nav class=\"topbar-nav\" aria-label=\"Main navigation\">")
+                .append("<a class=\"").append("home".equals(activePage) ? "active " : "").append("\" href=\"").append(ctx).append("/\">Home</a>")
+                .append("<a class=\"").append("browse".equals(activePage) ? "active " : "").append("\" href=\"").append(ctx).append("/products\">Shop</a>")
+                .append("<a href=\"").append(ctx).append("/about\">About</a>")
+                .append("<a href=\"").append(ctx).append("/seller/new\">Sell</a>")
+                .append("</nav>");
+
         sb.append("<div class=\"topbar-right\">");
 
         if (!loggedIn) {

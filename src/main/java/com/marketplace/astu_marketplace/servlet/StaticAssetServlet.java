@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.io.InputStream;
 
 /**
- * Serves static CSS and JS files from /css/* and /js/* under webapp/.
+ * Serves static CSS, JS, and image assets under webapp/.
  */
 public class StaticAssetServlet extends HttpServlet {
 
@@ -34,6 +34,8 @@ public class StaticAssetServlet extends HttpServlet {
                 resp.setContentType("text/css;charset=UTF-8");
             } else if (resourcePath.endsWith(".js")) {
                 resp.setContentType("application/javascript;charset=UTF-8");
+            } else if (resourcePath.endsWith(".svg")) {
+                resp.setContentType("image/svg+xml");
             }
             resp.setHeader("Cache-Control", "no-cache");
             try (ServletOutputStream out = resp.getOutputStream()) {

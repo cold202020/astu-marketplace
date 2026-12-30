@@ -59,7 +59,7 @@ public class MarketplaceServer {
         registerFilter(ctx, "csrfFilter", CsrfFilter.class.getName(), "/*");
 
         // Servlets
-        registerServlet(ctx, "homeServlet", new HomeServlet(), "");
+        registerServlet(ctx, "homeServlet", new HomeServlet(), "", "/about");
         registerServlet(ctx, "productServlet", new ProductServlet(), "/products", "/products/*");
         registerServlet(ctx, "accountServlet", new AccountServlet(), "/login", "/register", "/logout");
 
@@ -74,7 +74,7 @@ public class MarketplaceServer {
         registerServlet(ctx, "chatServlet", new ChatServlet(), "/chat", "/chat/*");
         registerServlet(ctx, "adminServlet", new AdminServlet(), "/admin", "/admin/*");
         registerServlet(ctx, "uploadServlet", new UploadServlet(), "/uploads/*");
-        registerServlet(ctx, "staticServlet", new StaticAssetServlet(), "/css/*", "/js/*");
+        registerServlet(ctx, "staticServlet", new StaticAssetServlet(), "/css/*", "/js/*", "/assets/*");
 
         // Force docBase directory resolution for static assets
         ctx.setDocBase(new File(webappDir.toUri()).getAbsolutePath());

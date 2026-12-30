@@ -109,6 +109,7 @@
     <servlet-mapping>
         <servlet-name>homeServlet</servlet-name>
         <url-pattern></url-pattern>
+        <url-pattern>/about</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>productServlet</servlet-name>
@@ -144,6 +145,7 @@
         <servlet-name>staticServlet</servlet-name>
         <url-pattern>/css/*</url-pattern>
         <url-pattern>/js/*</url-pattern>
+        <url-pattern>/assets/*</url-pattern>
     </servlet-mapping>
 
     <!-- Session Tracking Configuration (Chapter 4: HttpSession + JSESSIONID) -->

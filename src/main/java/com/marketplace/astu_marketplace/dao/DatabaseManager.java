@@ -130,6 +130,7 @@ public final class DatabaseManager {
             stmt.execute("ALTER TABLE chat_messages ADD COLUMN IF NOT EXISTS sent_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP");
 
             seedCategories(conn);
+            removeDemoListings(conn);
             seedOptionalAdmin(conn);
             System.out.println("[DB] PostgreSQL schema initialized successfully at " + AppConfig.dbUrl());
         } catch (SQLException e) {
@@ -146,6 +147,21 @@ public final class DatabaseManager {
                 ps.setString(1, category);
                 ps.executeUpdate();
             }
+        }
+    }
+
+    private static void removeDemoListings(Connection conn) throws SQLException {
+        try (PreparedStatement ps = conn.prepareStatement("""
+                DELETE FROM products
+                WHERE seller_id IN (
+                    SELECT id FROM users WHERE email = 'demo.marketplace@astu.edu.et'
+                )
+                """)) {
+            ps.executeUpdate();
+        }
+        try (PreparedStatement ps = conn.prepareStatement(
+                "DELETE FROM users WHERE email = 'demo.marketplace@astu.edu.et'")) {
+            ps.executeUpdate();
         }
     }
 
